@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · Liuhan Qian</title>
+<meta name="description" content="Liuhan Qian (钱刘瀚), PhD student at HKUST. Research on forecasting, information design and optimization.">
+<link rel="icon" href="{{ site.baseurl }}/favicon.svg">
+<link rel="stylesheet" href="{{ site.baseurl }}/styles.css">
+<script src="{{ site.baseurl }}/site.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><div class="brand" id="name"><a href="{{ site.baseurl }}/index.html">Liuhan Qian <span lang="zh-Hans">钱刘瀚</span></a></div><nav aria-label="Main" class="" id="navigation"><a href="{{ site.baseurl }}/index.html">Home</a><a href="{{ site.baseurl }}/research.html">Research</a><a href="{{ site.baseurl }}/talks.html">Talks</a><a href="{{ site.baseurl }}/teaching.html">Teaching</a><a href="{{ site.baseurl }}/education.html">Education</a><a href="{{ site.baseurl }}/awards.html">Awards</a><a href="{{ site.baseurl }}/blog.html" aria-current="page">Blog</a></nav>
+<a class="cv" href="{{ site.baseurl }}/CV_Liuhan_Qian.pdf" target="_blank" rel="noopener" aria-label="View curriculum vitae (PDF)">CV</a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></header>
+
+<main class="reading wrap">
+  <div class="subnav"><a href="{{ site.baseurl }}/blog.html">All posts</a></div>
+  <article>
+    <h1>{{ page.title | escape }}</h1>
+
+    <p class="byline">Liuhan Qian · {{ page.date | date: "%-d %B %Y" }}</p>
+
+    <div class="prose">{{ content }}</div>
+  </article>
+
+  <footer><a href="{{ site.baseurl }}/blog.html">More from the blog</a><a href="mailto:lqianab@connect.ust.hk">Email Liuhan</a></footer>
+
+</main>
+
+</body>
+</html>

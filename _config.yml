@@ -1,0 +1,6 @@
+title: Liuhan Qian
+timezone: Asia/Hong_Kong
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+exclude:
+  - README.md
