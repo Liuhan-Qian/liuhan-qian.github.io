@@ -33,10 +33,10 @@ svg{flex:none;vertical-align:middle}
 .brand{margin-right:auto;font-size:2.05rem;font-weight:bold;line-height:1.16;letter-spacing:-.025em}
 .brand a{gap:.85rem;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand span{font:normal 1.27rem/1.15 ChineseName,serif;color:#526a80;letter-spacing:.08em}
-.bar,nav{gap:clamp(1rem,1.9vw,1.55rem)}
-nav a,.cv{font-size:1.0625rem;line-height:1.4}
+.bar{flex-wrap:wrap;gap:.5rem 1rem}
+nav{gap:clamp(1.15rem,3vw,2.1rem)}
+nav a{font-size:1.125rem;line-height:1.4;padding:.4rem 0}
 nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.34rem}
-.menu-toggle,.scrim{display:none}
 
 /* Biography */
 .intro{display:grid;grid-template-columns:minmax(0,1fr) clamp(10.25rem,18vw,12.5rem);align-items:start;
@@ -81,7 +81,16 @@ pre{margin:0;padding-right:1.6rem;font-size:.92rem;white-space:pre-wrap;overflow
 .degree p,.blog-entry p{margin-top:.16rem}
 .degree+.degree,.blog-entry+.blog-entry{margin-top:1.45rem}
 .rows>div+div{margin-top:.67rem}
-.role+.rows,.talk-name+.rows{margin-top:1rem}
+.role+.rows,.talk-name+.rows{margin-top:.55rem}
+.cv h1{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.pdf{font-size:1.0625rem;font-weight:normal;white-space:nowrap}
+.cv section+section,#talks{margin-top:1.85rem}
+.cv section>h2,#talks h2{font-size:1.4rem;margin-bottom:.75rem}
+.cv h3{font-size:1.14rem}
+.cv .degree+.degree{margin-top:.95rem}
+#talks{border-top:1px solid var(--rule);padding-top:1.23rem}
+#talks h2{margin-bottom:.45rem}
+.contact .reference{white-space:nowrap}
 .muted,time,.draft-tag,.no-posts{color:var(--muted)}
 time,.rows .muted,.draft-tag{font-size:1.0625rem}
 .rows .muted{text-align:right}
@@ -126,22 +135,15 @@ dialog::backdrop{background:#0c284959;backdrop-filter:blur(3px)}
 dialog .muted{font-size:.92rem}
 
 @media(max-width:980px){
-  .bar,nav{gap:.95rem}
+  nav{gap:1.5rem}
   .brand{font-size:1.8rem}
   .brand span{font-size:1.11rem}
   .brand a{gap:.55rem}
-  nav a,.cv{font-size:1rem}
+  nav a{font-size:1.09rem}
   .rows>div,.degree,.blog-entry{column-gap:.7rem}
 }
 @media(max-width:850px){
   .bar{padding:1.55rem 0 .7rem;align-items:center;gap:1.3rem}
-  .menu-toggle{display:grid;place-items:center;color:var(--ink);width:2.6rem;height:2.6rem;margin-right:-.58rem}
-  .cv{font-size:1.12rem}
-  nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:.3rem 5% 1rem;z-index:3}
-  nav.expanded{display:grid;gap:0}
-  .scrim{display:block;position:absolute;top:100%;left:0;width:100%;height:100vh;background:#102f4822;z-index:1}
-  nav a{display:block;padding:.62rem 0;font-size:1.09rem}
-  nav a+a{border-top:1px solid #e7edf1}
   .intro{padding-top:1.7rem;gap:1.6rem;grid-template-columns:minmax(0,1fr) 9rem}
   .rows>div,.degree,.blog-entry,.blog-entry:not(.draft){grid-template-columns:1fr;gap:.12rem;align-items:start}
   .rows .muted{text-align:left}
@@ -158,6 +160,8 @@ dialog .muted{font-size:.92rem}
   .bar{padding:1.2rem 0 .7rem;gap:.87rem}
   .brand{font-size:1.67rem}
   .brand span{font-size:1rem}
+  nav{gap:1.1rem}
+  nav a{font-size:1.0625rem;padding:.68rem 0}
   .intro{display:flow-root;padding:1.4rem 0 2rem}
   .bio p{text-wrap:wrap}
   .scene{float:right;width:clamp(5rem,25vw,7.65rem);margin:0 0 .5rem 1rem}
@@ -180,13 +184,19 @@ dialog .muted{font-size:.92rem}
   .editor-commands{gap:.85rem;font-size:1rem}
   dialog{padding:1.2rem}
 }
-@media(max-width:365px){
+@media(max-width:490px){
   .brand a{flex-direction:column;gap:.23rem}
   .brand span{font-size:.95rem}
+  .bar{gap:0 .7rem}
+  nav{gap:clamp(.85rem,4.25vw,1.08rem)}
+}
+@media(max-width:365px){
+  .brand{font-size:1.42rem}
+  nav a{font-size:1rem}
   .email{flex-wrap:wrap}
 }
 @media print{
-  .top nav,.cv,.menu-toggle,.scrim,footer,.photo-action,dialog,.saved,.tools,.copy,.owner,.new-post,.draft{display:none}
+  .top nav,footer,.photo-action,dialog,.saved,.tools,.copy,.owner,.new-post,.draft{display:none}
   .wrap{width:100%}
   .paper,.degree,.rows>div{break-inside:avoid}
   a{color:inherit}

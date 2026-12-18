@@ -1,17 +1,4 @@
 "use strict";
-const nav = document.querySelector("#navigation");
-const toggle = document.querySelector(".menu-toggle");
-function menu(open) {
-  nav.classList.toggle("expanded", open);
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-  const svg = toggle.querySelector("svg");
-  svg.innerHTML = open ? '<path d="M6 6L18 18M18 6L6 18"/>' : '<path d="M3 6H21M3 12H21M3 18H21"/>';
-}
-toggle.addEventListener("click", () => menu(!nav.classList.contains("expanded")));
-document.addEventListener("keydown", event => {if (event.key === "Escape") menu(false)});
-document.addEventListener("click", event => {if (!event.target.closest(".bar")) menu(false)});
-
 for (const button of document.querySelectorAll(".tools button[aria-controls]")) {
   button.addEventListener("click", () => {
     const open = button.getAttribute("aria-expanded") !== "true";
