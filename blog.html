@@ -1,22 +1,68 @@
+---
+layout: null
+permalink: /blog.html
+---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blog · Liuhan Qian</title>
-<meta name="description" content="Liuhan Qian (钱刘瀚), PhD student at HKUST. Research on forecasting, information design and optimization.">
+<meta name="description" content="Reading notes and essays by Liuhan Qian, organized by series.">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="series.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap bar"><div class="brand" id="name"><a href="index.html" title="Home" aria-label="Liuhan Qian 钱刘瀚, home">Liuhan Qian <span lang="zh-Hans">钱刘瀚</span></a></div><nav aria-label="Main" id="navigation"><a href="research.html">Research</a><a href="cv.html">CV</a><a href="blog.html" aria-current="page">Blog</a></nav>
 </div></header>
-<main class="wrap inner blog" id="content"><section id="blog" class="block blog"><h1>Blog</h1>
-<div id="posts"><p class="no-posts">No posts yet.</p>
-</div></section>
+<main class="wrap inner blog" id="content">
+  <section class="block blog" aria-labelledby="blog-title">
+    <h1 id="blog-title">Blog</h1>
+    {% assign groups = site.posts | group_by: "series" %}
+    {% if groups.size > 1 %}
+      <ul class="jump-list" aria-label="Browse by series">
+        {% for group in groups %}
+          {% if group.name == empty %}
+            <li><a href="#other-posts">Other posts</a></li>
+          {% else %}
+            <li><a href="#series-{{ group.name | slugify | escape }}">{{ group.name | escape }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% for group in groups %}
+      {% if group.name == empty %}
+        <section class="collection" id="other-posts">
+          <h2>{% if groups.size > 1 %}Other posts{% else %}All posts{% endif %}</h2>
+          {% assign entries = group.items %}
+      {% else %}
+        <section class="collection" id="series-{{ group.name | slugify | escape }}">
+          <h2>{{ group.name | escape }}</h2>
+          {% assign entries = group.items | sort: 'part', 'last' %}
+      {% endif %}
+        <ol class="entries">
+          {% for entry in entries %}
+            <li>
+              <div class="entry-meta">
+                {% if entry.series and entry.part %}<span>Part {{ entry.part | escape }}</span>{% endif %}
+                <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%-d %b %Y" }}</time>
+              </div>
+              <div>
+                <h3><a href="{{ entry.url | relative_url | escape }}">{{ entry.title | escape }}</a></h3>
+                {% assign summary = entry.description | default: entry.excerpt | strip_html | strip_newlines | strip | truncate: 170 %}
+                {% if summary != empty %}<p>{{ summary | escape_once }}</p>{% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% else %}
+      <p class="no-posts">No posts yet.</p>
+    {% endfor %}
+  </section>
 </main>
-<footer class="wrap"><span>© 2026 Liuhan Qian</span><a href="mailto:lqianab@connect.ust.hk">lqianab@connect.ust.hk</a></footer>
+<footer class="wrap"><span>© {{ site.time | date: "%Y" }} Liuhan Qian</span><a href="mailto:lqianab@connect.ust.hk">lqianab@connect.ust.hk</a></footer>
 
 </body>
 </html>

@@ -4,28 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.title | escape }} · Liuhan Qian</title>
-<meta name="description" content="Liuhan Qian (钱刘瀚), PhD student at HKUST. Research on forecasting, information design and optimization.">
+<meta name="description" content="{{ page.description | default: page.title | escape }}">
 <link rel="icon" href="{{ site.baseurl }}/favicon.svg">
 <link rel="stylesheet" href="{{ site.baseurl }}/styles.css">
-<script src="{{ site.baseurl }}/site.js" defer></script>
+<link rel="stylesheet" href="{{ site.baseurl }}/series.css">
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header class="top"><div class="wrap bar"><div class="brand" id="name"><a href="{{ site.baseurl }}/index.html" title="Home" aria-label="Liuhan Qian 钱刘瀚, home">Liuhan Qian <span lang="zh-Hans">钱刘瀚</span></a></div><nav aria-label="Main" id="navigation"><a href="{{ site.baseurl }}/research.html">Research</a><a href="{{ site.baseurl }}/cv.html">CV</a><a href="{{ site.baseurl }}/blog.html" aria-current="page">Blog</a></nav>
 </div></header>
 
-<main class="reading wrap">
-  <div class="subnav"><a href="{{ site.baseurl }}/blog.html">All posts</a></div>
+<main class="reading wrap" id="content">
+  <div class="subnav series-path">
+    <a href="{{ site.baseurl }}/blog.html">All posts</a>
+    {% if page.series and page.series != empty %}
+      <a href="{{ site.baseurl }}/blog.html#series-{{ page.series | slugify | escape }}">{{ page.series | escape }}</a>
+      {% if page.part %}<span>Part {{ page.part | escape }}</span>{% endif %}
+    {% endif %}
+  </div>
   <article>
     <h1>{{ page.title | escape }}</h1>
-
-    <p class="byline">Liuhan Qian · {{ page.date | date: "%-d %B %Y" }}</p>
-
+    <p class="byline">Liuhan Qian · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
     <div class="prose">{{ content }}</div>
   </article>
-
+  {% if page.series and page.series != empty %}
+    {% assign siblings = site.posts | where: "series", page.series | sort: "part", "last" %}
+    {% for sibling in siblings %}
+      {% if sibling.url == page.url %}
+        {% unless forloop.first %}
+          {% assign earlier = forloop.index0 | minus: 1 %}
+          {% assign prev_note = siblings[earlier] %}
+        {% endunless %}
+        {% unless forloop.last %}
+          {% assign later = forloop.index %}
+          {% assign next_note = siblings[later] %}
+        {% endunless %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% if prev_note or next_note %}
+      <div class="series-pager" role="navigation" aria-label="Other articles in this series">
+        {% if prev_note %}<a rel="prev" href="{{ prev_note.url | relative_url | escape }}"><span>Previous</span>{{ prev_note.title | escape }}</a>{% endif %}
+        {% if next_note %}<a rel="next" href="{{ next_note.url | relative_url | escape }}"><span>Next</span>{{ next_note.title | escape }}</a>{% endif %}
+      </div>
+    {% endif %}
+  {% endif %}
   <footer><a href="{{ site.baseurl }}/blog.html">More from the blog</a><a href="mailto:lqianab@connect.ust.hk">Email Liuhan</a></footer>
-
 </main>
-
 </body>
 </html>
